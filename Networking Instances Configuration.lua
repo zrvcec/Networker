@@ -84,7 +84,7 @@ function RemoteFunctionHandler:InvokeServer(...)
 	local result = {}
 	
 	local success, error = pcall(function(...)
-		result = {Event:InvokeServer(...)}
+		result = table.pack(Event:InvokeServer(...))
 	end, ...)
 	
 	if not success then
@@ -92,7 +92,7 @@ function RemoteFunctionHandler:InvokeServer(...)
 		return
 	end
 	
-	return table.unpack(result)
+	return table.unpack(result, 1, result.n)
 end
 
 function RemoteFunctionHandler:InvokeClient(...)
@@ -104,14 +104,15 @@ function RemoteFunctionHandler:InvokeClient(...)
 	local result = {}
 
 	local success, error = pcall(function(...)
-		result = {Event:InvokeClient(...)}
+		result = table.pack(Event:InvokeClient(...))
 	end, ...)
 
 	if not success then
 		warn(error)
+		return
 	end
 	
-	return table.unpack(result)
+	return table.unpack(result, 1, result.n)
 end
 
 
@@ -141,14 +142,15 @@ function BindableFunctionHandler:Invoke(...)
 	local result = {}
 
 	local success, error = pcall(function(...)
-		result = {Event:Invoke(...)}
+		result = table.pack(Event:Invoke(...))
 	end, ...)
 
 	if not success then
 		warn(error)
+		return
 	end
 
-	return table.unpack(result)
+	return table.unpack(result, 1, result.n)
 end
 
 local Configuration = require(script.Parent.Configuration)
