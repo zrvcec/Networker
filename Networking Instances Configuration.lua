@@ -81,7 +81,7 @@ function RemoteFunctionHandler:InvokeServer(...)
 
 	assert(Client == true, "Invoke requests to the Server can only done via client! " .. self.DestinedName)
 	assert(Event ~= nil, "RemoteFunction is nil: ".. self.DestinedName)
-	local result = {}
+	local result = table.pack({})
 	
 	local success, error = pcall(function(...)
 		result = table.pack(Event:InvokeServer(...))
@@ -101,7 +101,7 @@ function RemoteFunctionHandler:InvokeClient(...)
 
 	assert(Client == false, "Invoke requests to the Client can only done via Server! " .. self.DestinedName)
 	assert(Event ~= nil, "RemoteFunction is nil: ".. self.DestinedName)
-	local result = {}
+	local result = table.pack({})
 
 	local success, error = pcall(function(...)
 		result = table.pack(Event:InvokeClient(...))
@@ -139,7 +139,7 @@ function BindableFunctionHandler:Invoke(...)
 	
 	assert(Event ~= nil, "BindableEvent is nil: ".. self.DestinedName)
 
-	local result = {}
+	local result = table.pack({})
 
 	local success, error = pcall(function(...)
 		result = table.pack(Event:Invoke(...))
